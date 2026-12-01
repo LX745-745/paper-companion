@@ -1,0 +1,229 @@
+[
+  {
+    "step": "健康检查",
+    "http": 200,
+    "body": {
+      "ok": true,
+      "mobile": false,
+      "version": "three-client-ui-2026-11-08"
+    }
+  },
+  {
+    "step": "读状态",
+    "http": 200,
+    "body": {
+      "version": 0,
+      "id": "",
+      "title": "",
+      "direction": "",
+      "stage": "等待创建任务",
+      "source": "",
+      "answer": "",
+      "reference": "",
+      "revision": "",
+      "last_device": "",
+      "confirmed": false,
+      "review_items": [],
+      "review_summary": "",
+      "ai_status": "",
+      "ai_error": "",
+      "ai_meta": null,
+      "job": "",
+      "ocr_note": "",
+      "photo_results": {},
+      "images": [],
+      "now": 1796109140.9028978,
+      "ai_enabled": false,
+      "model_status": {
+        "verified": false,
+        "checked_at": null,
+        "error": ""
+      },
+      "learning": {
+        "seconds": 0,
+        "normal_seconds": 0,
+        "posture_seconds": 0,
+        "active": false,
+        "samples": 0,
+        "counts": {
+          "ok": 0,
+          "adjust": 0,
+          "unclear": 0
+        }
+      },
+      "call_usage": {
+        "used": 0,
+        "limit": 20
+      },
+      "observations": []
+    }
+  },
+  {
+    "step": "创建任务",
+    "http": 200,
+    "body": {
+      "version": 1,
+      "id": "ff94aeb2",
+      "title": "Unit 3 课文翻译",
+      "direction": "英译汉",
+      "stage": "待采集",
+      "source": "",
+      "answer": "",
+      "reference": "",
+      "revision": "",
+      "last_device": "",
+      "confirmed": false,
+      "review_items": [],
+      "review_summary": "",
+      "ai_status": "",
+      "ai_error": "",
+      "ai_meta": null,
+      "job": "",
+      "ocr_note": "",
+      "photo_results": {},
+      "images": [],
+      "now": 1796109140.9079049,
+      "ai_enabled": false,
+      "model_status": {
+        "verified": false,
+        "checked_at": null,
+        "error": ""
+      },
+      "learning": {
+        "seconds": 0,
+        "normal_seconds": 0,
+        "posture_seconds": 0,
+        "active": false,
+        "samples": 0,
+        "counts": {
+          "ok": 0,
+          "adjust": 0,
+          "unclear": 0
+        }
+      },
+      "call_usage": {
+        "used": 0,
+        "limit": 20
+      },
+      "observations": []
+    }
+  },
+  {
+    "step": "上传纸面照片",
+    "http": 200,
+    "body": {
+      "version": 2,
+      "id": "ff94aeb2",
+      "title": "Unit 3 课文翻译",
+      "direction": "英译汉",
+      "stage": "待校对",
+      "source": "",
+      "answer": "",
+      "reference": "",
+      "revision": "",
+      "last_device": "电脑端",
+      "confirmed": false,
+      "review_items": [],
+      "review_summary": "",
+      "ai_status": "",
+      "ai_error": "",
+      "ai_meta": null,
+      "job": "",
+      "ocr_note": "照片已保存。模型待配置，请在笔记本工作台输入 API Key",
+      "photo_results": {},
+      "images": [
+        "photo-ed573e5c7ebe1c19"
+      ],
+      "now": 1796109141.0204754,
+      "ai_enabled": false,
+      "model_status": {
+        "verified": false,
+        "checked_at": null,
+        "error": ""
+      },
+      "learning": {
+        "seconds": 0,
+        "normal_seconds": 0,
+        "posture_seconds": 0,
+        "active": false,
+        "samples": 0,
+        "counts": {
+          "ok": 0,
+          "adjust": 0,
+          "unclear": 0
+        }
+      },
+      "call_usage": {
+        "used": 0,
+        "limit": 20
+      },
+      "observations": []
+    }
+  },
+  {
+    "step": "请求识别",
+    "http": 503,
+    "body": {
+      "error": "模型待配置，请在笔记本工作台输入 API Key"
+    }
+  },
+  {
+    "step": "保存人工核对文本",
+    "http": 200,
+    "body": {
+      "version": 3,
+      "id": "ff94aeb2",
+      "title": "Unit 3 课文翻译",
+      "direction": "英译汉",
+      "stage": "已校对",
+      "source": "The little boat was still floating on the lake.",
+      "answer": "那只小船仍然漂在湖面上。",
+      "reference": "",
+      "revision": "",
+      "last_device": "电脑端",
+      "confirmed": true,
+      "review_items": [],
+      "review_summary": "",
+      "ai_status": "",
+      "ai_error": "",
+      "ai_meta": null,
+      "job": "",
+      "ocr_note": "",
+      "photo_results": {},
+      "images": [
+        "photo-ed573e5c7ebe1c19"
+      ],
+      "now": 1796109141.0444233,
+      "ai_enabled": false,
+      "model_status": {
+        "verified": false,
+        "checked_at": null,
+        "error": ""
+      },
+      "learning": {
+        "seconds": 0,
+        "normal_seconds": 0,
+        "posture_seconds": 0,
+        "active": false,
+        "samples": 0,
+        "counts": {
+          "ok": 0,
+          "adjust": 0,
+          "unclear": 0
+        }
+      },
+      "call_usage": {
+        "used": 0,
+        "limit": 20
+      },
+      "observations": []
+    }
+  },
+  {
+    "step": "请求批改",
+    "http": 503,
+    "body": {
+      "error": "模型待配置，请在笔记本工作台输入 API Key"
+    }
+  }
+]

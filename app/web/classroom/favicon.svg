@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="智慧课堂">
+  <rect width="64" height="64" rx="14" fill="#1e4b47"/>
+  <rect x="14" y="16" width="36" height="24" rx="4" fill="#e9f7f2"/>
+  <rect x="19" y="22" width="12" height="3" rx="1.5" fill="#2f6b63"/>
+  <rect x="19" y="29" width="22" height="3" rx="1.5" fill="#7fe3d1"/>
+  <rect x="26" y="44" width="12" height="4" rx="2" fill="#7fe3d1"/>
+</svg>

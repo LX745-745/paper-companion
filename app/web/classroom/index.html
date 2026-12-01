@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>纸屏学伴 · 智慧课堂</title>
+<link rel="icon" href="./paper-companion.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./paper-companion.svg" width="32" height="32" alt="">
+      <div class="brand-text">
+        <strong>纸屏学伴 · 智慧课堂</strong>
+        <span>三维仿真 · 高一（3）班</span>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis" aria-label="课堂统计"></div>
+
+    <div class="top-actions">
+      <div class="view-group" role="group" aria-label="视角与缩放">
+        <button type="button" data-view="top" title="正俯视">正俯视</button>
+        <button type="button" data-view="iso" title="立体视角">立体</button>
+        <button type="button" data-view="reset" title="复位视角">复位</button>
+        <button type="button" data-zoom="in" title="放大" aria-label="放大">＋</button>
+        <button type="button" data-zoom="out" title="缩小" aria-label="缩小">－</button>
+      </div>
+      <a class="workspace-back" href="/desktop?page=classroom">返回工作台</a>
+      <button type="button" id="swap-toggle" class="swap-toggle" aria-pressed="false">换座模式</button>
+      <button type="button" id="undo" class="ghost" title="撤销上一次换座">撤销</button>
+      <details class="history" id="history">
+        <summary>换座历史</summary>
+        <div class="history-list" id="history-list"></div>
+      </details>
+    </div>
+  </header>
+
+  <aside class="rail" id="rail" aria-label="班级与筛选">
+    <div class="demo-badge">演示数据 · 未接入真实设备</div>
+
+    <div class="search">
+      <input id="search" type="search" placeholder="搜索姓名 / 学号 / 座位" autocomplete="off" aria-label="搜索学生">
+      <span class="search-hint" id="search-hint"></span>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="状态筛选"></div>
+
+    <section class="swap-panel" id="swap-panel" hidden aria-label="换座操作">
+      <p class="swap-lead">拖动学生到目标座位；或选学生 → 选目标座位 → 执行换座。</p>
+      <p class="swap-source" id="swap-source">未选择学生</p>
+      <label class="swap-target-label">目标座位
+        <select id="swap-target" aria-label="目标座位"></select>
+      </label>
+      <div class="swap-actions">
+        <button type="button" id="swap-exec">执行换座</button>
+        <button type="button" id="swap-cancel" class="ghost">取消选择</button>
+      </div>
+      <p class="swap-tip">拖动超过 6px 才进入换座；Esc 取消，不改变映射。</p>
+    </section>
+
+    <div class="roster" id="roster" aria-label="学生名单"></div>
+    <div class="storage-note" id="storage-note" hidden></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <canvas id="scene" tabindex="0" aria-label="教室三维场景，可点击座位查看学生"></canvas>
+    <div class="stage-badges">
+      <span class="demo-flag">演示数据 · 未接入真实设备</span>
+      <span class="mode-flag" id="mode-flag" hidden>换座模式</span>
+    </div>
+    <div class="stage-hud">
+      <button type="button" id="toggle-rail" class="hud-btn" aria-controls="rail">学生名单</button>
+      <button type="button" id="toggle-detail" class="hud-btn" aria-controls="detail">学生详情</button>
+    </div>
+    <div class="stage-hint" id="stage-hint">点击学生查看四类记录 · 滚轮缩放 · 右键拖动平移</div>
+    <div class="legend">
+      <span><i class="dot dot-on"></i>在线</span>
+      <span><i class="dot dot-off"></i>离线</span>
+      <span><i class="dot dot-warn"></i>坐姿待关注</span>
+      <span><i class="dot dot-empty"></i>空座</span>
+    </div>
+  </main>
+
+  <aside class="detail" id="detail" aria-label="学生详情" aria-live="polite"></aside>
+
+  <footer class="footbar">
+    <span>概念仿真 · 未接入真实设备</span>
+    <span>姿态提示不推断心理专注度，也不构成医学结论</span>
+    <span id="foot-storage"></span>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="fatal" id="fatal" hidden>
+  <div class="fatal-card">
+    <h1>场景未能加载</h1>
+    <p id="fatal-message">未知错误</p>
+    <p class="fatal-hint">请重新加载页面，并确认浏览器支持 WebGL。也可以返回纸屏学伴工作台继续学习。</p>
+  </div>
+</div>
+
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

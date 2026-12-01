@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate">
+<title>纸屏学伴</title><link rel="stylesheet" href="/board-v3.css"><script src="/board.js" defer></script></head>
+<body class="board terminal camera-first" data-layout="proportional">
+<header><span class="brand">纸屏学伴</span><div class="header-tools"><span id="link" class="connection-dot" role="status" aria-label="连接中"></span><button id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">设置</button><button id="app-close" class="app-close" aria-label="关闭纸屏学伴" title="关闭纸屏学伴，返回桌面">关闭</button></div></header>
+<section id="settings-panel" class="floating-settings" hidden><h2>采样设置</h2><label>建议采样间隔<select id="interval"><option value="2">2 分钟</option><option value="3" selected>3 分钟</option><option value="4">4 分钟</option><option value="5">5 分钟</option></select></label><p>首次也会等待所选间隔。<br>人物画面仅在内存中处理。</p><button id="settings-close" class="settings-close">完成</button></section>
+<main id="board-main">
+<nav class="mode-tabs" aria-label="学习模式"><button id="normal" aria-pressed="true">正常模式</button><button id="posture" aria-pressed="false">坐姿纠正</button><button id="review" aria-pressed="false">拍照批改</button></nav>
+<section id="vision" class="camera-page" aria-label="学习观察">
+<div class="viewfinder">
+<video id="person-camera" autoplay muted playsinline aria-label="当前摄像头画面" hidden></video>
+<p id="normal-loading" class="feed-placeholder" role="status">正在打开摄像头…</p>
+</div>
+<section id="normal-details" class="camera-details"><div class="camera-meta"><span class="feed-state" id="normal-feed-state">相机准备中</span><span class="frame-note">完整取景</span></div><aside id="normal-notice" class="camera-notice" role="status" aria-live="polite" hidden><span class="notice-mark" aria-hidden="true">i</span><p id="normal-message"></p><button id="normal-dismiss" aria-label="关闭学习提醒">×</button></aside></section>
+</section>
+<section id="pose-panel" class="camera-page" aria-label="坐姿纠正画面" hidden>
+<div class="viewfinder">
+<img id="pose-preview" alt="实时坐姿检测画面" hidden>
+<p id="pose-loading" class="feed-placeholder" role="status">正在准备画面…</p>
+</div>
+<section id="posture-details" class="camera-details"><div class="baseline-row"><div><h2>坐姿基准</h2><p id="baseline-state">坐正后设为基准</p></div><button id="pose-calibrate" class="calibrate-control" disabled>设为基准</button></div><aside id="posture-notice" class="camera-notice" role="status" aria-live="polite" hidden><span class="notice-mark" aria-hidden="true">!</span><p id="posture-message"></p><button id="posture-dismiss" aria-label="暂时关闭坐姿提醒">×</button></aside></section>
+</section>
+<section id="paper" class="camera-page" aria-label="纸面拍摄" hidden>
+<div class="viewfinder">
+<video id="camera" autoplay muted playsinline aria-label="纸面实时画面" hidden></video>
+<img id="preview" alt="待上传照片" hidden>
+<section id="upload-success" hidden><span class="success-mark" aria-hidden="true">✓</span><h2>这一页，已保存。</h2><p>请回到电脑核对识别文字，<br>再查看批改建议。</p><button id="capture-next">继续拍下一页</button></section>
+<p id="paper-loading" class="feed-placeholder" role="status">正在打开摄像头…</p>
+</div>
+<div class="capture-toolbar"><div class="capture-task"><strong id="task">等待电脑创建任务</strong><span id="stage"></span></div><div class="capture-actions"><button id="snap" class="primary" disabled>拍照</button><button id="retake" hidden>重拍</button><button id="upload" class="primary" disabled>确认上传</button></div></div>
+<section id="paper-details" class="camera-details"><aside id="paper-task-empty" class="task-empty-hint" hidden>先在电脑创建一项英译汉或汉译英练习。</aside><aside id="paper-notice" class="camera-notice" role="status" aria-live="polite" hidden><span class="notice-mark" aria-hidden="true">i</span><p id="paper-message"></p><button id="paper-dismiss" aria-label="关闭拍摄提醒">×</button></aside></section>
+</section>
+<section id="board-task-summary" class="task-summary"><div class="task-summary-heading"><h2>当前任务</h2><button id="goto-paper">拍摄纸面</button></div><strong id="active-task-name">等待电脑创建任务</strong><p id="active-task-stage"></p></section>
+<aside id="cloud-status" class="camera-status-strip" hidden><p id="cloud-status-message"></p><button id="connection-retry">重新检查</button></aside>
+<div id="camera-error" class="camera-error" role="alert" hidden><p id="camera-error-message"></p><button id="camera-retry">重试相机</button></div>
+</main>
+</body></html>
