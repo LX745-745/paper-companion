@@ -2,10 +2,7 @@
 
 > 在纸上写，让屏幕看见：照片转录 → **人工核对** → AI 批改 → 学生自己订正，电脑 / 手机 / RK3399 板卡三端接续同一个任务。
 
-[![Python](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Frontend](https://img.shields.io/badge/frontend-vanilla%20HTML%2FCSS%2FJS-0E5F4C)](.)
-[![Board](https://img.shields.io/badge/board-NanoPC--T4%20%2F%20RK3399-B77922)](.)
-[![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](.)
+![Python 3.13 / 前端零构建 / NanoPC-T4 RK3399 / 未授权开源](docs/images/badges.png)
 
 **核心不是"识别得准"，而是"识别错了也不让它继续错下去"。** 模型只产出草稿，原文与译文经学生本人核对保存后，才允许发起批改。
 
